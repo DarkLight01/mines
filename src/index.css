@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens from the UI UX Pro Max skill (ui-reasoning / colors / styles):
+ *  - Style: Dark Mode (OLED) — deep midnight navy, minimal glow, neon accents
+ *  - Product: Gaming — "Vibrant + neon + immersive", motion-driven micro-interactions
+ *  - Color: Gaming palette adapted to Mines semantics (violet primary,
+ *    emerald = gems/cash-out, red = danger)
+ *  - Type: "Gaming Bold" pairing (Russo One + Chakra Petch) — see index.html
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 228 42% 7%;        /* deep midnight navy */
+    --foreground: 220 35% 95%;
+    --card: 226 38% 11%;
+    --card-foreground: 220 35% 95%;
+    --primary: 262 83% 62%;          /* gaming violet */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 226 32% 17%;
+    --secondary-foreground: 220 30% 90%;
+    --muted: 226 30% 15%;
+    --muted-foreground: 218 22% 74%; /* lightened for 4.5:1+ on dark bg */
+    --accent: 160 84% 42%;           /* emerald: gems / cash out */
+    --accent-foreground: 165 70% 8%;
+    --destructive: 0 84% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 28% 22%;
+    --input: 226 30% 20%;
+    --ring: 262 83% 68%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Subtle dot grid for the board panel (purely decorative) */
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Skill pre-delivery rule: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
